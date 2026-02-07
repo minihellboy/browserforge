@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 240 6% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 6% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 6% 10%;
+    --primary: 142 71% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 93%;
+    --secondary-foreground: 240 5% 16%;
+    --muted: 240 5% 93%;
+    --muted-foreground: 240 4% 46%;
+    --accent: 240 5% 93%;
+    --accent-foreground: 240 5% 16%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 142 71% 45%;
+    --radius: 0.5rem;
+
+    --terminal-green: 142 71% 45%;
+    --terminal-amber: 38 92% 50%;
+    --terminal-cyan: 187 96% 42%;
+    --terminal-red: 0 72% 51%;
+    --terminal-purple: 263 70% 58%;
+
+    --surface-0: 0 0% 98%;
+    --surface-1: 0 0% 100%;
+    --surface-2: 240 5% 96%;
+    --surface-3: 240 5% 93%;
+  }
+
+  .dark {
+    --background: 240 6% 6%;
+    --foreground: 0 0% 93%;
+    --card: 240 5% 9%;
+    --card-foreground: 0 0% 93%;
+    --popover: 240 5% 10%;
+    --popover-foreground: 0 0% 93%;
+    --primary: 142 71% 45%;
+    --primary-foreground: 0 0% 2%;
+    --secondary: 240 4% 14%;
+    --secondary-foreground: 0 0% 85%;
+    --muted: 240 4% 16%;
+    --muted-foreground: 240 4% 55%;
+    --accent: 240 4% 14%;
+    --accent-foreground: 0 0% 93%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 4% 16%;
+    --input: 240 4% 16%;
+    --ring: 142 71% 45%;
+
+    --terminal-green: 142 71% 45%;
+    --terminal-amber: 38 92% 50%;
+    --terminal-cyan: 187 96% 42%;
+    --terminal-red: 0 72% 51%;
+    --terminal-purple: 263 70% 58%;
+
+    --surface-0: 240 6% 6%;
+    --surface-1: 240 5% 9%;
+    --surface-2: 240 5% 12%;
+    --surface-3: 240 4% 16%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  /* Surface system */
+  .surface {
+    @apply bg-[hsl(var(--surface-1))] border border-border;
+  }
+  .surface-elevated {
+    @apply bg-[hsl(var(--surface-2))] border border-border;
+  }
+  .surface-hover {
+    @apply hover:bg-[hsl(var(--surface-2))] transition-all duration-200;
+  }
+
+  /* Backward-compatible glass aliases */
+  .glass {
+    @apply bg-[hsl(var(--surface-1))] border border-border;
+  }
+  .glass-hover {
+    @apply hover:bg-[hsl(var(--surface-2))] transition-all duration-200;
+  }
+  .glass-strong {
+    @apply bg-[hsl(var(--surface-2))] border border-border;
+  }
+
+  /* Terminal accent */
+  .gradient-text {
+    @apply bg-gradient-to-r from-green-400 to-cyan-400 bg-clip-text text-transparent;
+  }
+
+  /* Glow effects */
+  .glow-border {
+    @apply ring-1 ring-green-500/20 hover:ring-green-500/40 transition-all duration-200;
+  }
+
+  /* Terminal-style label */
+  .terminal-label {
+    @apply font-mono text-xs uppercase tracking-widest text-muted-foreground;
+  }
+
+  /* Scrollbar */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 3px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+
+  /* Cursor blink for terminal effects */
+  .cursor-blink::after {
+    content: '|';
+    animation: blink 1s step-end infinite;
+    color: hsl(var(--terminal-green));
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+  background-color: hsl(142 71% 45% / 0.3);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
